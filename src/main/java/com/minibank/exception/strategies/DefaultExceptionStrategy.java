@@ -5,7 +5,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Component
-@Order(8)
+@Order(9)
 public class DefaultExceptionStrategy implements ExceptionHandlerStrategy {
 
     @Override

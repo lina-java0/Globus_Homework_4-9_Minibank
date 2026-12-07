@@ -1,6 +1,7 @@
 package com.minibank.controller;
 
 import com.minibank.dto.client.request.RegisterClientRequest;
+import com.minibank.dto.client.response.ClientExistenceResponse;
 import com.minibank.dto.client.response.ClientResponse;
 import com.minibank.model.Client;
 import com.minibank.service.ClientService;
@@ -26,15 +27,36 @@ public class ClientController {
         this.clientValidatorList = clientValidatorList;
     }
 
-    // GET /clients/{id}
+    // GET /clients/id/{id}
     // Получение клиента по id
-    @GetMapping("/{id}")
-    public ResponseEntity<ClientResponse> getClient(
+    @GetMapping("/id/{id}")
+    public ResponseEntity<ClientResponse> getClientById(
             @PathVariable Long id
     ) {
-        ClientResponse response = clientService.getClient(id);
+        ClientResponse response = clientService.getClientById(id);
 
         return ResponseEntity.ok(response);
+    }
+
+    // GET /clients/email/{email}
+    // Получение клиента по email
+    @GetMapping("/email/{email}")
+    public ResponseEntity<ClientResponse> getClientByEmail(
+            @PathVariable String email
+    ) {
+        ClientResponse response = clientService.getClientByEmail(email);
+
+        return ResponseEntity.ok(response);
+    }
+
+    // GET /clients/exists?email=...
+    // Проверка существования клиента
+    @GetMapping("/exists")
+    public ClientExistenceResponse existsClientByEmail(
+            @RequestParam String email
+    ) {
+        boolean exists = clientService.existsClientByEmail(email);
+        return new ClientExistenceResponse(exists);
     }
 
     // POST /clients

@@ -8,12 +8,6 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "clients")
-@NamedEntityGraph(
-        name = "Client.withAccounts",
-        attributeNodes = {
-                @NamedAttributeNode("accounts")
-        }
-)
 public class Client {
 
     @Id

@@ -36,9 +36,9 @@ public class ClientService {
     }
 
     // Получение клиента по id вместе с его счетами
-    public ClientResponse getClient(Long clientId) {
+    public ClientResponse getClientById(Long clientId) {
         Client client = clientRepository.findWithAccountsById(clientId)
-                .orElseThrow(() -> new ClientNotFoundException("Client not found: " + clientId));
+                .orElseThrow(() -> new ClientNotFoundException("Client with this id not found: " + clientId));
 
         return clientMapper.toResponse(
                 client,
@@ -46,5 +46,23 @@ public class ClientService {
                         .map(accountMapper::toResponse)
                         .toList()
         );
+    }
+
+    // Получение клиента по email вместе с его счетами
+    public ClientResponse getClientByEmail(String email) {
+        Client client = clientRepository.findWithAccountsByEmail(email)
+                .orElseThrow(() -> new ClientNotFoundException("Client with this email not found: " + email));
+
+        return clientMapper.toResponse(
+                client,
+                client.getAccounts().stream()
+                        .map(accountMapper::toResponse)
+                        .toList()
+        );
+    }
+
+    // Проверка существования клиента по email
+    public boolean existsClientByEmail(String email) {
+        return clientRepository.existsByEmail(email);
     }
 }
