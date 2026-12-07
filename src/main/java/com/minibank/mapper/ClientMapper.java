@@ -22,19 +22,4 @@ public class ClientMapper {
                 accounts
         );
     }
-
-    public ClientResponse toResponse(Client client) {
-
-        List<AccountResponse> accounts = client.getAccounts()
-                .stream()
-                .map(accountMapper::toResponse)
-                .toList();
-
-        return new ClientResponse(
-                client.getId(),
-                client.getName(),
-                client.getEmail(),
-                accounts
-        );
-    }
 }

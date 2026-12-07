@@ -1,4 +1,4 @@
-package com.minibank.validator.account;
+package com.minibank.validator.account.open_account;
 
 import com.minibank.dto.account.request.OpenAccountRequest;
 import com.minibank.exception.custom_exceptions.InvalidRequestException;
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Order(2)
-public class RequestBodyNullAccountValidator implements AccountValidator {
+public class RequestBodyNullAccountValidator implements OpenAccountValidator {
 
     @Override
     public void validateRequest(OpenAccountRequest request) {

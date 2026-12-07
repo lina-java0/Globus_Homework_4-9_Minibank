@@ -33,6 +33,24 @@ public class AccountService {
         this.accountRepository = accountRepository;
     }
 
+    // Получение аккаунта по id
+    public AccountResponse getAccountById(Long accountId) {
+        Account foundAccount = getAccountEntity(accountId);
+        return accountMapper.toResponse(foundAccount);
+    }
+
+    // Получение аккаунта по его номеру
+    public AccountResponse getAccountByAccountNumber(String accountNumber) {
+        Account foundAccount = accountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(() -> new AccountNotFoundException("Account with this number not found: " + accountNumber));
+        return accountMapper.toResponse(foundAccount);
+    }
+
+    // Проверка существования аккаунта по его номеру
+    public boolean existsAccountByAccountNumber(String accountNumber) {
+        return accountRepository.existsByAccountNumber(accountNumber);
+    }
+
     // Открытие аккаунта (счета)
     @Transactional
     public Account openAccount(Long clientId, String accountNumber) {
@@ -48,10 +66,25 @@ public class AccountService {
         }
     }
 
-    // Получение аккаунта по id
-    public AccountResponse getAccount(Long accountId) {
-        Account foundAccount = getAccountEntity(accountId);
-        return accountMapper.toResponse(foundAccount);
+    // Пополнение баланса
+    @Transactional
+    public AccountResponse deposit(Long accountId, BigDecimal amount) {
+        Account account = getAccountEntity(accountId);
+
+        account.setBalance(account.getBalance().add(amount));
+
+        Transaction bankTransaction = new Transaction(
+                account,
+                amount,
+                "DEPOSIT",
+                LocalDateTime.now()
+        );
+
+        account.addTransaction(bankTransaction);
+
+        accountRepository.save(account);
+
+        return accountMapper.toResponse(account);
     }
 
     // Изменение баланса
@@ -78,6 +111,6 @@ public class AccountService {
     // Получение сущности аккаунта для внутренних операций
     private Account getAccountEntity(Long accountId) {
         return accountRepository.findById(accountId)
-                .orElseThrow(() -> new AccountNotFoundException("Account not found: " + accountId));
+                .orElseThrow(() -> new AccountNotFoundException("Account with this id not found: " + accountId));
     }
 }
