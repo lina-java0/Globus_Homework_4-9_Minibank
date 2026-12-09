@@ -1,6 +1,7 @@
 package com.minibank.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.minibank.builder.ClientTestDataBuilder;
 import com.minibank.dto.transfer.TransferRequest;
 import com.minibank.model.Account;
 import com.minibank.model.Client;
@@ -16,6 +17,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
@@ -28,10 +30,35 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+@Testcontainers
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Sql(
+        scripts = "/sql/clean-db.sql",
+        executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
+)
 public class TransferControllerIntegrationTest {
+
+    @Container
+    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine")
+                    .withDatabaseName("minibank_test")
+                    .withUsername("test")
+                    .withPassword("test");
+
+    @DynamicPropertySource
+    static void configureProperties(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", postgres::getJdbcUrl);
+        registry.add("spring.datasource.username", postgres::getUsername);
+        registry.add("spring.datasource.password", postgres::getPassword);
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -53,26 +80,15 @@ public class TransferControllerIntegrationTest {
 
     private Long fromAccountId;
     private Long toAccountId;
-
     private final BigDecimal initialBalance = new BigDecimal("1000");
 
     @BeforeEach
     void setUp() {
-        accountRepository.deleteAll();
-        clientRepository.deleteAll();
-
-        Client client = new Client("Test Client", "test@example.com");
+        Client client = new ClientTestDataBuilder().build();
         Client savedClient = clientRepository.save(client);
 
-        Account fromAccount = accountService.openAccount(
-                savedClient.getId(),
-                "ACC-FROM"
-        );
-
-        Account toAccount = accountService.openAccount(
-                savedClient.getId(),
-                "ACC-TO"
-        );
+        Account fromAccount = accountService.openAccount(savedClient.getId(), "ACC-FROM");
+        Account toAccount = accountService.openAccount(savedClient.getId(), "ACC-TO");
 
         fromAccountId = fromAccount.getId();
         toAccountId = toAccount.getId();
@@ -82,12 +98,11 @@ public class TransferControllerIntegrationTest {
 
     @Test
     void shouldTransferMoney() throws Exception {
-        BigDecimal amount = new BigDecimal("300");
 
         TransferRequest request = new TransferRequest(
                 fromAccountId,
                 toAccountId,
-                amount
+                new BigDecimal("300")
         );
 
         mockMvc.perform(post("/transfer")
@@ -96,19 +111,7 @@ public class TransferControllerIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Transfer successful"));
 
-        assertThat(accountRepository.findById(fromAccountId))
-                .isPresent()
-                .get()
-                .extracting(Account::getBalance)
-                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
-                .isEqualByComparingTo("700");
-
-        assertThat(accountRepository.findById(toAccountId))
-                .isPresent()
-                .get()
-                .extracting(Account::getBalance)
-                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
-                .isEqualByComparingTo("300");
+        assertBalances("700", "300");
     }
 
     @Test
@@ -138,9 +141,7 @@ public class TransferControllerIntegrationTest {
         AtomicInteger saveCounter = new AtomicInteger();
 
         doAnswer(invocation -> {
-            if (saveCounter.incrementAndGet() == 3) {
-                throw new RuntimeException("Error!");
-            }
+            if (saveCounter.incrementAndGet() == 3) throw new RuntimeException("Error!");
             return invocation.callRealMethod();
         }).when(accountRepositorySpy).save(any(Account.class));
 
@@ -153,19 +154,21 @@ public class TransferControllerIntegrationTest {
     }
 
     private void assertBalancesUnchanged() {
-        assertThat(accountRepository.findById(fromAccountId))
-                .isPresent()
-                .get()
-                .extracting(Account::getBalance)
-                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
-                .isEqualByComparingTo("1000");
+        assertBalances(String.valueOf(initialBalance), "0");
+    }
 
-        assertThat(accountRepository.findById(toAccountId))
+    private void assertBalances(String fromBalance, String toBalance) {
+        assertBalance(fromAccountId, fromBalance);
+        assertBalance(toAccountId, toBalance);
+    }
+
+    private void assertBalance(Long accountId, String expectedBalance) {
+        assertThat(accountRepository.findById(accountId))
                 .isPresent()
                 .get()
                 .extracting(Account::getBalance)
                 .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
-                .isEqualByComparingTo("0");
+                .isEqualByComparingTo(expectedBalance);
     }
 }
 

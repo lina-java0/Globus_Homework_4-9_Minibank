@@ -83,8 +83,7 @@ public class AccountServiceTest {
         Client client = new Client("Test user", "test_user@gmail.ru");
         Account account = new Account(client, accountNumber, BigDecimal.ONE);
 
-        when(accountRepository.findByAccountNumber(accountNumber))
-                .thenReturn(Optional.of(account));
+        when(accountRepository.findByAccountNumber(accountNumber)).thenReturn(Optional.of(account));
 
         AccountResponse response = accountService.getAccountByAccountNumber(accountNumber);
 

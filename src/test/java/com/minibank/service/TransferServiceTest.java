@@ -46,13 +46,8 @@ public class TransferServiceTest {
         toAccountId = 2L;
         Long clientId = 1L;
 
-        fromAccount = new AccountResponse(
-                fromAccountId, clientId, "ACC-1", new BigDecimal("6000")
-        );
-
-        toAccount = new AccountResponse(
-                toAccountId, clientId, "ACC-2", new BigDecimal("500")
-        );
+        fromAccount = new AccountResponse(fromAccountId, clientId, "ACC-1", new BigDecimal("6000"));
+        toAccount = new AccountResponse(toAccountId, clientId, "ACC-2", new BigDecimal("500"));
     }
 
     @Test
