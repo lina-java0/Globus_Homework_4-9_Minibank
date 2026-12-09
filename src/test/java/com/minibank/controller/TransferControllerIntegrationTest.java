@@ -1,0 +1,174 @@
+package com.minibank.controller;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.minibank.dto.transfer.TransferRequest;
+import com.minibank.model.Account;
+import com.minibank.model.Client;
+import com.minibank.repository.AccountRepository;
+import com.minibank.repository.ClientRepository;
+import com.minibank.service.AccountService;
+import org.assertj.core.api.InstanceOfAssertFactories;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.math.BigDecimal;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+public class TransferControllerIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private AccountService accountService;
+
+    @Autowired
+    private AccountRepository accountRepository;
+
+    @Autowired
+    private ClientRepository clientRepository;
+
+    @MockitoSpyBean
+    private AccountRepository accountRepositorySpy;
+
+    private Long fromAccountId;
+    private Long toAccountId;
+
+    private final BigDecimal initialBalance = new BigDecimal("1000");
+
+    @BeforeEach
+    void setUp() {
+        accountRepository.deleteAll();
+        clientRepository.deleteAll();
+
+        Client client = new Client("Test Client", "test@example.com");
+        Client savedClient = clientRepository.save(client);
+
+        Account fromAccount = accountService.openAccount(
+                savedClient.getId(),
+                "ACC-FROM"
+        );
+
+        Account toAccount = accountService.openAccount(
+                savedClient.getId(),
+                "ACC-TO"
+        );
+
+        fromAccountId = fromAccount.getId();
+        toAccountId = toAccount.getId();
+
+        accountService.deposit(fromAccountId, initialBalance);
+    }
+
+    @Test
+    void shouldTransferMoney() throws Exception {
+        BigDecimal amount = new BigDecimal("300");
+
+        TransferRequest request = new TransferRequest(
+                fromAccountId,
+                toAccountId,
+                amount
+        );
+
+        mockMvc.perform(post("/transfer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("Transfer successful"));
+
+        assertThat(accountRepository.findById(fromAccountId))
+                .isPresent()
+                .get()
+                .extracting(Account::getBalance)
+                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
+                .isEqualByComparingTo("700");
+
+        assertThat(accountRepository.findById(toAccountId))
+                .isPresent()
+                .get()
+                .extracting(Account::getBalance)
+                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
+                .isEqualByComparingTo("300");
+    }
+
+    @Test
+    void shouldNotTransferMoneyWhenInsufficientFunds() throws Exception {
+        TransferRequest request = new TransferRequest(
+                fromAccountId,
+                toAccountId,
+                new BigDecimal("2000")
+        );
+
+        mockMvc.perform(post("/transfer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isConflict());
+
+        assertBalancesUnchanged();
+    }
+
+    @Test
+    void shouldRollbackTransferWhenExceptionOccursAfterDebit() throws Exception {
+        TransferRequest request = new TransferRequest(
+                fromAccountId,
+                toAccountId,
+                new BigDecimal("300")
+        );
+
+        AtomicInteger saveCounter = new AtomicInteger();
+
+        doAnswer(invocation -> {
+            if (saveCounter.incrementAndGet() == 3) {
+                throw new RuntimeException("Error!");
+            }
+            return invocation.callRealMethod();
+        }).when(accountRepositorySpy).save(any(Account.class));
+
+        mockMvc.perform(post("/transfer")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isInternalServerError());
+
+        assertBalancesUnchanged();
+    }
+
+    private void assertBalancesUnchanged() {
+        assertThat(accountRepository.findById(fromAccountId))
+                .isPresent()
+                .get()
+                .extracting(Account::getBalance)
+                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
+                .isEqualByComparingTo("1000");
+
+        assertThat(accountRepository.findById(toAccountId))
+                .isPresent()
+                .get()
+                .extracting(Account::getBalance)
+                .asInstanceOf(InstanceOfAssertFactories.BIG_DECIMAL)
+                .isEqualByComparingTo("0");
+    }
+}
+
+
+
+

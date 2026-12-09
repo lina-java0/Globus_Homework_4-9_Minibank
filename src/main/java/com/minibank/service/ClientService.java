@@ -24,17 +24,6 @@ public class ClientService {
         this.clientRepository = clientRepository;
     }
 
-    // Регистрация клиента
-    public Client registerClient(String name, String email) {
-        Client client = new Client(name, email);
-
-        try {
-            return clientRepository.save(client);
-        } catch (DataIntegrityViolationException ex) {
-            throw new EmailAlreadyExistsException("Client with this email already exists: " + email);
-        }
-    }
-
     // Получение клиента по id вместе с его счетами
     public ClientResponse getClientById(Long clientId) {
         Client client = clientRepository.findWithAccountsById(clientId)
@@ -64,5 +53,16 @@ public class ClientService {
     // Проверка существования клиента по email
     public boolean existsClientByEmail(String email) {
         return clientRepository.existsByEmail(email);
+    }
+
+    // Регистрация клиента
+    public Client registerClient(String name, String email) {
+        Client client = new Client(name, email);
+
+        try {
+            return clientRepository.save(client);
+        } catch (DataIntegrityViolationException ex) {
+            throw new EmailAlreadyExistsException("Client with this email already exists: " + email);
+        }
     }
 }

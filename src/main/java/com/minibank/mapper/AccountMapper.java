@@ -8,6 +8,7 @@ public class AccountMapper {
     public AccountResponse toResponse(Account account) {
         return new AccountResponse(
                 account.getId(),
+                account.getClient().getId(),
                 account.getAccountNumber(),
                 account.getBalance()
         );
