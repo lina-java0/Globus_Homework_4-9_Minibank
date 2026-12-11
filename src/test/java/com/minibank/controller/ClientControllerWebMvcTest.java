@@ -1,6 +1,7 @@
 package com.minibank.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.minibank.builder.ClientTestDataBuilder;
 import com.minibank.dto.client.request.RegisterClientRequest;
 import com.minibank.dto.client.response.ClientResponse;
 import com.minibank.exception.ExceptionMapper;
@@ -18,8 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -54,6 +54,7 @@ public class ClientControllerWebMvcTest {
                 .andExpect(jsonPath("$.email").value("test@example.com"));
 
         verify(clientService).getClientById(1L);
+        verifyNoMoreInteractions(clientService);
     }
 
     @Test
@@ -69,6 +70,7 @@ public class ClientControllerWebMvcTest {
                 .andExpect(jsonPath("$.email").value("test@example.com"));
 
         verify(clientService).getClientByEmail("test@example.com");
+        verifyNoMoreInteractions(clientService);
     }
 
     @ParameterizedTest
@@ -85,23 +87,32 @@ public class ClientControllerWebMvcTest {
                 .andExpect(jsonPath("$.exists").value(expectedExists));
 
         verify(clientService).existsClientByEmail(email);
+        verifyNoMoreInteractions(clientService);
     }
 
     @Test
     void shouldRegisterClient() throws Exception {
-        RegisterClientRequest request = new RegisterClientRequest("New Client", "new@example.com");
-        Client client = new Client("New Client", "new@example.com");
+        String name = "New Client";
+        String email = "new@example.com";
 
-        when(clientService.registerClient("New Client", "new@example.com")).thenReturn(client);
+        RegisterClientRequest request = new RegisterClientRequest(name, email);
+
+        Client client = new ClientTestDataBuilder()
+                .name(name)
+                .email(email)
+                .build();
+
+        when(clientService.registerClient(name, email)).thenReturn(client);
 
         mockMvc.perform(post("/clients")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.name").value("New Client"))
-                .andExpect(jsonPath("$.email").value("new@example.com"))
+                .andExpect(jsonPath("$.name").value(name))
+                .andExpect(jsonPath("$.email").value(email))
                 .andExpect(jsonPath("$.accounts").isEmpty());
 
-        verify(clientService).registerClient("New Client", "new@example.com");
+        verify(clientService).registerClient(name, email);
+        verifyNoMoreInteractions(clientService);
     }
 }

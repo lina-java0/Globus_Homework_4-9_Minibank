@@ -3,6 +3,7 @@ package com.minibank.service;
 import com.minibank.dto.client.response.ClientResponse;
 import com.minibank.exception.custom_exceptions.ClientNotFoundException;
 import com.minibank.exception.custom_exceptions.EmailAlreadyExistsException;
+import com.minibank.model.Account;
 import com.minibank.model.Client;
 import com.minibank.repository.ClientRepository;
 import org.junit.jupiter.api.Test;
@@ -15,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,7 +31,7 @@ import static org.mockito.Mockito.*;
  */
 
 @ExtendWith(MockitoExtension.class)
-public class ClientServiceTest {
+public class ClientServiceUnitTest {
 
     @Mock
     private ClientRepository clientRepository;
@@ -38,18 +40,48 @@ public class ClientServiceTest {
     private ClientService clientService;
 
     @Test
-    void whenGetClientByIdShouldReturnClient() {
+    void whenGetClientByIdWithoutAccountsShouldReturnClientWithoutAccounts() {
         Long clientId = 1L;
         Client client = new Client("John", "john@mail.com");
 
         when(clientRepository.findWithAccountsById(clientId)).thenReturn(Optional.of(client));
 
-        ClientResponse response = clientService.getClientById(clientId);
+        ClientResponse clientResponse = clientService.getClientById(clientId);
 
-        assertNotNull(response);
-        assertEquals("John", response.name());
-        assertEquals("john@mail.com", response.email());
-        assertTrue(response.accounts().isEmpty());
+        assertNotNull(clientResponse);
+        assertEquals("John", clientResponse.name());
+        assertEquals("john@mail.com", clientResponse.email());
+        assertTrue(clientResponse.accounts().isEmpty());
+
+        verify(clientRepository).findWithAccountsById(clientId);
+        verifyNoMoreInteractions(clientRepository);
+    }
+
+    @Test
+    void whenGetClientByIdWithAccountsShouldReturnClientWithAccounts() {
+        Long clientId = 1L;
+        Client client = new Client("John", "john@mail.com");
+        Account firstAccount = new Account(client, "ACC-1", new BigDecimal("1000.00"));
+        Account secondAccount = new Account(client, "ACC-2", new BigDecimal("2500.00"));
+
+        client.getAccounts().add(firstAccount);
+        client.getAccounts().add(secondAccount);
+
+        when(clientRepository.findWithAccountsById(clientId)).thenReturn(Optional.of(client));
+
+        ClientResponse clientResponse = clientService.getClientById(clientId);
+
+        assertNotNull(clientResponse);
+        assertEquals("John", clientResponse.name());
+        assertEquals("john@mail.com", clientResponse.email());
+
+        assertEquals(2, clientResponse.accounts().size());
+
+        assertEquals("ACC-1", clientResponse.accounts().get(0).accountNumber());
+        assertEquals(new BigDecimal("1000.00"), clientResponse.accounts().get(0).balance());
+
+        assertEquals("ACC-2", clientResponse.accounts().get(1).accountNumber());
+        assertEquals(new BigDecimal("2500.00"), clientResponse.accounts().get(1).balance());
 
         verify(clientRepository).findWithAccountsById(clientId);
         verifyNoMoreInteractions(clientRepository);
@@ -71,18 +103,48 @@ public class ClientServiceTest {
     }
 
     @Test
-    void whenGetClientByEmailShouldReturnClient() {
+    void whenGetClientByEmailWithoutAccountsShouldReturnClientWithoutAccounts() {
         String email = "john@mail.com";
         Client client = new Client("John", email);
 
         when(clientRepository.findWithAccountsByEmail(email)).thenReturn(Optional.of(client));
 
-        ClientResponse response = clientService.getClientByEmail(email);
+        ClientResponse clientResponse = clientService.getClientByEmail(email);
 
-        assertNotNull(response);
-        assertEquals("John", response.name());
-        assertEquals(email, response.email());
-        assertTrue(response.accounts().isEmpty());
+        assertNotNull(clientResponse);
+        assertEquals("John", clientResponse.name());
+        assertEquals(email, clientResponse.email());
+        assertTrue(clientResponse.accounts().isEmpty());
+
+        verify(clientRepository).findWithAccountsByEmail(email);
+        verifyNoMoreInteractions(clientRepository);
+    }
+
+    @Test
+    void whenGetClientByEmailWithAccountsShouldReturnClientWithAccounts() {
+        String email = "john@mail.com";
+        Client client = new Client("John", "john@mail.com");
+        Account firstAccount = new Account(client, "ACC-1", new BigDecimal("1000.00"));
+        Account secondAccount = new Account(client, "ACC-2", new BigDecimal("2500.00"));
+
+        client.getAccounts().add(firstAccount);
+        client.getAccounts().add(secondAccount);
+
+        when(clientRepository.findWithAccountsByEmail(email)).thenReturn(Optional.of(client));
+
+        ClientResponse clientResponse = clientService.getClientByEmail(email);
+
+        assertNotNull(clientResponse);
+        assertEquals("John", clientResponse.name());
+        assertEquals("john@mail.com", clientResponse.email());
+
+        assertEquals(2, clientResponse.accounts().size());
+
+        assertEquals("ACC-1", clientResponse.accounts().get(0).accountNumber());
+        assertEquals(new BigDecimal("1000.00"), clientResponse.accounts().get(0).balance());
+
+        assertEquals("ACC-2", clientResponse.accounts().get(1).accountNumber());
+        assertEquals(new BigDecimal("2500.00"), clientResponse.accounts().get(1).balance());
 
         verify(clientRepository).findWithAccountsByEmail(email);
         verifyNoMoreInteractions(clientRepository);
@@ -132,10 +194,12 @@ public class ClientServiceTest {
         verify(clientRepository).save(clientCaptor.capture());
         Client savedClient = clientCaptor.getValue();
 
+        // Проверка механики метода
         assertNotNull(registeredClient);
         assertEquals(name, registeredClient.getName());
         assertEquals(email, registeredClient.getEmail());
 
+        // Проверка результата
         assertEquals(name, savedClient.getName());
         assertEquals(email, savedClient.getEmail());
 

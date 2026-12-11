@@ -1,6 +1,7 @@
 package com.minibank.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.minibank.builder.AccountTestDataBuilder;
 import com.minibank.builder.ClientTestDataBuilder;
 import com.minibank.dto.transfer.TransferRequest;
 import com.minibank.model.Account;
@@ -80,6 +81,7 @@ public class TransferControllerIntegrationTest {
 
     private Long fromAccountId;
     private Long toAccountId;
+
     private final BigDecimal initialBalance = new BigDecimal("1000");
 
     @BeforeEach
@@ -87,18 +89,29 @@ public class TransferControllerIntegrationTest {
         Client client = new ClientTestDataBuilder().build();
         Client savedClient = clientRepository.save(client);
 
-        Account fromAccount = accountService.openAccount(savedClient.getId(), "ACC-FROM");
-        Account toAccount = accountService.openAccount(savedClient.getId(), "ACC-TO");
+        Account fromAccount = new AccountTestDataBuilder()
+                .client(savedClient)
+                .accountNumber("ACC-FROM")
+                .balance(BigDecimal.ZERO)
+                .build();
 
-        fromAccountId = fromAccount.getId();
-        toAccountId = toAccount.getId();
+        Account toAccount = new AccountTestDataBuilder()
+                .client(savedClient)
+                .accountNumber("ACC-TO")
+                .balance(BigDecimal.ZERO)
+                .build();
+
+        Account savedFromAccount = accountRepository.save(fromAccount);
+        Account savedToAccount = accountRepository.save(toAccount);
+
+        fromAccountId = savedFromAccount.getId();
+        toAccountId = savedToAccount.getId();
 
         accountService.deposit(fromAccountId, initialBalance);
     }
 
     @Test
     void shouldTransferMoney() throws Exception {
-
         TransferRequest request = new TransferRequest(
                 fromAccountId,
                 toAccountId,

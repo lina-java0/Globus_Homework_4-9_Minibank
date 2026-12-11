@@ -23,7 +23,7 @@ import static org.mockito.Mockito.*;
  */
 
 @ExtendWith(MockitoExtension.class)
-public class TransferServiceTest {
+public class TransferServiceUnitTest {
 
     @Mock
     private AccountService accountService;
@@ -69,12 +69,11 @@ public class TransferServiceTest {
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
-
         verifyNoMoreInteractions(accountService, properties);
     }
 
     @Test
-    void whenTransferAndInsufficientFundsShouldThrowException() {
+    void whenTransferWithInsufficientFundsShouldThrowInsufficientFundsException() {
         BigDecimal amount = new BigDecimal("10000");
 
         when(accountService.getAccountById(fromAccountId)).thenReturn(fromAccount);
@@ -87,12 +86,11 @@ public class TransferServiceTest {
 
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
-
         verifyNoMoreInteractions(accountService, properties);
     }
 
     @Test
-    void whenTransferToNonexistentAccountShouldThrowException() {
+    void whenTransferToNonexistentAccountShouldThrowAccountNotFoundException() {
         BigDecimal amount = new BigDecimal("100");
 
         when(accountService.getAccountById(fromAccountId)).thenReturn(fromAccount);
@@ -105,12 +103,11 @@ public class TransferServiceTest {
 
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
-
         verifyNoMoreInteractions(accountService, properties);
     }
 
     @Test
-    void whenTransferExceedsLargeTransferThresholdShouldThrowException() {
+    void whenTransferExceedsLargeTransferThresholdShouldThrowLargeTransferException() {
         BigDecimal amount = new BigDecimal("5000");
 
         when(accountService.getAccountById(fromAccountId)).thenReturn(fromAccount);
@@ -125,7 +122,28 @@ public class TransferServiceTest {
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
+        verifyNoMoreInteractions(accountService, properties);
+    }
 
+    @Test
+    void whenTransferIsBelowLargeTransferThresholdShouldSucceed() {
+        BigDecimal amount = new BigDecimal("4999.99");
+
+        when(accountService.getAccountById(fromAccountId)).thenReturn(fromAccount);
+        when(accountService.getAccountById(toAccountId)).thenReturn(toAccount);
+        when(properties.getLargeTransferAmountThreshold()).thenReturn(new BigDecimal("5000"));
+
+        transferService.transfer(fromAccountId, toAccountId, amount);
+
+        verify(accountService).updateBalance(fromAccountId, new BigDecimal("1000.01"));
+        verify(accountService).recordTransaction(fromAccountId, new BigDecimal("-4999.99"), "TRANSFER_OUT");
+
+        verify(accountService).updateBalance(toAccountId, new BigDecimal("5499.99"));
+        verify(accountService).recordTransaction(toAccountId, amount, "TRANSFER_IN");
+
+        verify(accountService).getAccountById(fromAccountId);
+        verify(accountService).getAccountById(toAccountId);
+        verify(properties).getLargeTransferAmountThreshold();
         verifyNoMoreInteractions(accountService, properties);
     }
 }

@@ -1,6 +1,8 @@
 package com.minibank.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.minibank.builder.AccountTestDataBuilder;
+import com.minibank.builder.ClientTestDataBuilder;
 import com.minibank.dto.account.request.DepositAccountRequest;
 import com.minibank.dto.account.request.OpenAccountRequest;
 import com.minibank.dto.account.response.AccountResponse;
@@ -20,8 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -57,6 +58,7 @@ public class AccountControllerWebMvcTest {
                 .andExpect(jsonPath("$.balance").value(500));
 
         verify(accountService).getAccountById(1L);
+        verifyNoMoreInteractions(accountService);
     }
 
     @Test
@@ -73,6 +75,7 @@ public class AccountControllerWebMvcTest {
                 .andExpect(jsonPath("$.balance").value(500));
 
         verify(accountService).getAccountByAccountNumber("ACC-01");
+        verifyNoMoreInteractions(accountService);
     }
 
     @ParameterizedTest
@@ -80,7 +83,10 @@ public class AccountControllerWebMvcTest {
             "ACC-01, true",
             "ACC-UNKNOWN, false"
     })
-    void shouldReturnCorrectExistenceStatus(String accountNumber, boolean expectedExists) throws Exception {
+    void shouldReturnCorrectExistenceStatus(
+            String accountNumber,
+            boolean expectedExists
+    ) throws Exception {
         when(accountService.existsAccountByAccountNumber(accountNumber)).thenReturn(expectedExists);
 
         mockMvc.perform(get("/accounts/exists")
@@ -89,13 +95,19 @@ public class AccountControllerWebMvcTest {
                 .andExpect(jsonPath("$.exists").value(expectedExists));
 
         verify(accountService).existsAccountByAccountNumber(accountNumber);
+        verifyNoMoreInteractions(accountService);
     }
 
     @Test
     void shouldOpenAccount() throws Exception {
         OpenAccountRequest request = new OpenAccountRequest(10L, "ACC-01");
-        Client client = new Client("Test Client", "test@example.com");
-        Account account = new Account(client, "ACC-01", BigDecimal.ZERO);
+
+        Client client = new ClientTestDataBuilder().build();
+        Account account = new AccountTestDataBuilder()
+                .client(client)
+                .accountNumber("ACC-01")
+                .balance(BigDecimal.ZERO)
+                .build();
 
         when(accountService.openAccount(10L, "ACC-01")).thenReturn(account);
 
@@ -108,6 +120,7 @@ public class AccountControllerWebMvcTest {
                 .andExpect(jsonPath("$.balance").value(0));
 
         verify(accountService).openAccount(10L, "ACC-01");
+        verifyNoMoreInteractions(accountService);
     }
 
     @Test
@@ -124,5 +137,6 @@ public class AccountControllerWebMvcTest {
                 .andExpect(jsonPath("$.balance").value(500));
 
         verify(accountService).deposit(1L, new BigDecimal("500"));
+        verifyNoMoreInteractions(accountService);
     }
 }
