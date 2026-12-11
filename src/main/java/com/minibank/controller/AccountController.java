@@ -84,6 +84,7 @@ AccountController {
 
         AccountResponse response = new AccountResponse(
                 account.getId(),
+                account.getClient().getId(),
                 account.getAccountNumber(),
                 account.getBalance()
         );
