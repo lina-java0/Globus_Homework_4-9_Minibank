@@ -1,4 +1,4 @@
-package com.minibank.kafka;
+package com.minibank.kafka.transaction_events;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9,8 +9,13 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Component
 public class TransactionEventProducer {
+
+    private static final Logger log = LoggerFactory.getLogger(TransactionEventProducer.class);
 
     private final KafkaProducer<String, String> kafkaProducer;
     private final ObjectMapper objectMapper;
@@ -32,8 +37,22 @@ public class TransactionEventProducer {
 
         ProducerRecord<String, String> record = new ProducerRecord<>(topic, key, value);
 
-        kafkaProducer.send(record, (recordMetadata, e) -> {
-            // Обработку ошибки добавим на следующем этапе
+        kafkaProducer.send(record, (recordMetadata, ex) -> {
+            if (ex != null) {
+                log.error(
+                        "Failed to send transaction event. eventId={}",
+                        event.eventId(),
+                        ex
+                );
+                return;
+            }
+            log.info(
+                    "Transaction event sent. eventId={}, topic={}, partition={}, offset={}",
+                    event.eventId(),
+                    recordMetadata.topic(),
+                    recordMetadata.partition(),
+                    recordMetadata.offset()
+            );
         });
     }
 

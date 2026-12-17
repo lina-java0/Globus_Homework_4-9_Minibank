@@ -1,0 +1,4 @@
+2026-12-17 20:08:45.295 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=4b852207-803c-49c5-8ea7-a7b06656a897, topic=transaction-events, partition=0, offset=26
+2026-12-17 20:09:05.880 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=dcaf9da8-f961-4307-add0-46f08e71f837, topic=transaction-events, partition=0, offset=27
+2026-12-17 20:59:45.653 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=63f3f57c-f56a-4ad5-aa18-9b5588011980, topic=transaction-events, partition=0, offset=28
+2026-12-17 21:00:43.226 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=50a16dfe-09d9-49b1-9073-b4ba467380a4, topic=transaction-events, partition=0, offset=29

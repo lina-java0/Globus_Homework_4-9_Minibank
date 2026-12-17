@@ -6,7 +6,7 @@ import com.minibank.dto.kafka.TransactionEvent;
 import com.minibank.dto.kafka.TransactionEventType;
 import com.minibank.exception.custom_exceptions.InsufficientFundsException;
 import com.minibank.exception.custom_exceptions.LargeTransferException;
-import com.minibank.kafka.TransactionEventProducer;
+import com.minibank.kafka.transaction_events.TransactionEventProducer;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

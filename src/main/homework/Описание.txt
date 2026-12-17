@@ -1,0 +1,75 @@
+Проверка Kafka Producer и Consumer
+
+1. Проверка дублирования событий
+Для проверки идемпотентности Consumer вручную отправлялось одно и то же событие дважды через Kafka Console Producer с одинаковым eventId:
+{"eventId":"11111111-1111-1111-1111-111111111111","type":"TRANSFER","fromAccountId":1,"toAccountId":2,"amount":300,"timeStamp":"2026-12-17T20:00:00"}
+
+Результат:
+- первое сообщение обрабатывается, Consumer отправляет уведомления:
+2026-12-17 20:02:27.777 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №1 списано 300
+2026-12-17 20:02:27.778 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №2 зачислено 300
+2026-12-17 20:02:27.778 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=11111111-1111-1111-1111-111111111111
+- второе распознаётся как дубликат и повторные уведомления не отправляются:
+2026-12-17 20:02:32.114 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Duplicate transaction event skipped. eventId=11111111-1111-1111-1111-111111111111
+
+Вывод: Consumer проверяет eventId обработанных событий и пропускает повторные сообщения, предотвращая повторную отправку уведомлений.
+
+2. Отправка битой строки
+Для проверки обработки ошибок вручную отправлялась некорректная строка "THIS IS NOT VALID JSON" через Kafka Console Producer,
+поскольку в приложении предусмотрены валидаторы, не позволяющие отправить некорректные данные через HTTP API.
+
+Результат:
+- в consumer.log пришло сообщение об ошибке десериализации:
+2026-12-17 20:03:26.631 ERROR [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Failed to process transaction event. offset=24
+com.minibank.exception.custom_exceptions.TransactionEventSerializationException: Failed to deserialize transaction event
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.deserialize(TransactionEventConsumer.java:115)
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.processRecord(TransactionEventConsumer.java:98)
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.consume(TransactionEventConsumer.java:73)
+	at java.base/java.lang.Thread.run(Thread.java:1575)
+Caused by: com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'THIS': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+
+- в dlq.log появилось сообщение об успешной отправке некорректной записи в Dead Letter Queue:
+2026-12-17 20:03:26.698 WARN  [transaction-event-consumer] com.minibank.kafka.dlq.DLQProducer - Invalid message sent to DLQ. sourceTopic=transaction-events, sourcePartition=0, sourceOffset=24, dlqOffset=2
+
+Здесь sourceOffset=24 — offset исходного сообщения в топике transaction-events, а dlqOffset=2 — offset новой записи в DLQ.
+
+Вывод: Consumer перехватывает ошибку десериализации и отправляет некорректное сообщение в transaction-events-dlq, сохраняя информацию об исходной записи.
+
+3. Проверка продолжения работы Consumer после ошибки
+Сразу после отправки некорректного сообщения в топик было отправлено следующее валидное событие через Kafka Console Producer:
+{"eventId":"22222222-2222-2222-2222-222222222222","type":"TRANSFER","fromAccountId":1,"toAccountId":2,"amount":200,"timeStamp":"2026-12-17T20:05:00"}
+
+Результат:
+- в consumer.log появились записи об успешной обработке события:
+2026-12-17 20:03:48.856 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №1 списано 200
+2026-12-17 20:03:48.856 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №2 зачислено 200
+2026-12-17 20:03:48.857 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=22222222-2222-2222-2222-222222222222
+
+Вывод: несмотря на ошибку обработки предыдущего сообщения, Consumer продолжил работу и успешно обработал следующее валидное событие. Перезапуск приложения не потребовался.
+
+4. Проверка успешного перевода через приложение
+Для проверки взаимодействия Producer и Consumer выполнялись реальные переводы через Postman.
+После успешного выполнения перевода TransferService создавал объект TransactionEvent с уникальным eventId, сгенерированным с помощью UUID.randomUUID(), и передавал его в Kafka через TransactionEventProducer.
+
+Лог Producer (producer.log):
+2026-12-17 20:08:45.295 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=4b852207-803c-49c5-8ea7-a7b06656a897, topic=transaction-events, partition=0, offset=26
+2026-12-17 20:09:05.880 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=dcaf9da8-f961-4307-add0-46f08e71f837, topic=transaction-events, partition=0, offset=27
+
+Лог Consumer (consumer.log):
+2026-12-17 20:08:45.312 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №2 списано 20
+2026-12-17 20:08:45.317 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №1 зачислено 20
+2026-12-17 20:08:45.317 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=4b852207-803c-49c5-8ea7-a7b06656a897
+2026-12-17 20:09:05.883 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №1 списано 200
+2026-12-17 20:09:05.883 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №2 зачислено 200
+2026-12-17 20:09:05.883 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=dcaf9da8-f961-4307-add0-46f08e71f837
+
+Вывод: оба события успешно опубликованы Producer и обработаны Consumer. eventId в логах Producer совпадают с eventId в логах Consumer.
+
+Общий результат
+
+Все проверки пройдены:
+- Повторная доставка события с одинаковым eventId не приводит к повторной отправке уведомлений.
+- Некорректное сообщение перехватывается и отправляется в DLQ.
+- Consumer продолжает работу после ошибки обработки сообщения.
+- Успешные переводы через приложение публикуют события в Kafka.
+- Consumer получает и обрабатывает опубликованные события, отправляя уведомления.
