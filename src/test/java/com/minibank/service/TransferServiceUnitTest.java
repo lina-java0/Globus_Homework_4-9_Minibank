@@ -1,6 +1,6 @@
 package com.minibank.service;
 
-import com.minibank.config.MiniBankProperties;
+import com.minibank.config.minibank_properties.MiniBankProperties;
 import com.minibank.dto.account.response.AccountResponse;
 import com.minibank.exception.custom_exceptions.AccountNotFoundException;
 import com.minibank.exception.custom_exceptions.InsufficientFundsException;
