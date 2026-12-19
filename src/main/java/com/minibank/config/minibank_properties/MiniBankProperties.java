@@ -1,4 +1,4 @@
-package com.minibank.config;
+package com.minibank.config.minibank_properties;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

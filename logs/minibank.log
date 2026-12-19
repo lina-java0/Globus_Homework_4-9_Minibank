@@ -1,0 +1,1523 @@
+2026-12-17 20:01:46.530 INFO  [main] com.minibank.MiniBankApplication - Starting MiniBankApplication using Java 23.0.1 with PID 26308 (C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9)\target\classes started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 20:01:46.532 INFO  [main] com.minibank.MiniBankApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-17 20:01:47.896 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 20:01:47.987 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 78 ms. Found 2 JPA repository interfaces.
+2026-12-17 20:01:49.046 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-17 20:01:49.058 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:01:49.060 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 20:01:49.061 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.40]
+2026-12-17 20:01:49.133 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 20:01:49.134 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2531 ms
+2026-12-17 20:01:49.542 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 20:01:49.852 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@70ede57d
+2026-12-17 20:01:49.854 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 20:01:49.995 INFO  [main] liquibase.database - Set default schema name to public
+2026-12-17 20:01:51.053 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:01:51.321 INFO  [main] liquibase.ui - Database is up to date, no changesets to execute
+2026-12-17 20:01:51.327 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:01:51.387 INFO  [main] liquibase.util - UPDATE SUMMARY
+2026-12-17 20:01:51.387 INFO  [main] liquibase.util - Run:                          0
+2026-12-17 20:01:51.387 INFO  [main] liquibase.util - Previously run:               9
+2026-12-17 20:01:51.387 INFO  [main] liquibase.util - Filtered out:                 0
+2026-12-17 20:01:51.387 INFO  [main] liquibase.util - -------------------------------
+2026-12-17 20:01:51.387 INFO  [main] liquibase.util - Total change sets:            9
+2026-12-17 20:01:51.400 INFO  [main] liquibase.util - Update summary generated
+2026-12-17 20:01:51.405 INFO  [main] liquibase.command - Command execution complete
+2026-12-17 20:01:52.477 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-17 20:01:52.527 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-12-17 20:01:52.565 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-17 20:01:52.885 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 20:01:52.941 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 19.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17 20:01:53.729 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17 20:01:53.763 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:01:54.387 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17 20:01:55.316 INFO  [main] o.a.k.c.producer.ProducerConfig - ProducerConfig values:
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-12-17 20:01:55.356 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:01:55.497 INFO  [main] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-12-17 20:01:55.556 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:01:55.556 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:01:55.557 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797512515555
+2026-12-17 20:01:55.756 INFO  [main] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values:
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-minibank-notification-group-1
+	client.rack =
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = minibank-notification-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-17 20:01:55.867 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:01:55.961 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:01:55.961 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:01:55.962 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797512515961
+2026-12-17 20:01:55.985 INFO  [transaction-event-consumer] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Subscribed to topic(s): transaction-events
+2026-12-17 20:01:57.427 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:01:57.505 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-17 20:01:57.519 INFO  [main] com.minibank.MiniBankApplication - Started MiniBankApplication in 11.672 seconds (process running for 12.058)
+2026-12-17 20:01:58.023 INFO  [kafka-producer-network-thread | producer-1] org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:01:58.024 INFO  [kafka-producer-network-thread | producer-1] o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-1] ProducerId set to 7 with epoch 0
+2026-12-17 20:01:58.025 INFO  [transaction-event-consumer] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:01:58.027 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-12-17 20:01:58.031 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:01:58.043 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: need to re-join with the given member-id: consumer-minibank-notification-group-1-e3fe2bd0-ba4b-4e97-9b0c-7ebb485de070
+2026-12-17 20:01:58.044 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:02:01.075 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Successfully joined group with generation Generation{generationId=18, memberId='consumer-minibank-notification-group-1-e3fe2bd0-ba4b-4e97-9b0c-7ebb485de070', protocol='range'}
+2026-12-17 20:02:01.081 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Finished assignment for group at generation 18: {consumer-minibank-notification-group-1-e3fe2bd0-ba4b-4e97-9b0c-7ebb485de070=Assignment(partitions=[transaction-events-0])}
+2026-12-17 20:02:01.085 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Successfully synced group in generation Generation{generationId=18, memberId='consumer-minibank-notification-group-1-e3fe2bd0-ba4b-4e97-9b0c-7ebb485de070', protocol='range'}
+2026-12-17 20:02:01.085 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Notifying assignor about the new Assignment(partitions=[transaction-events-0])
+2026-12-17 20:02:01.087 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Adding newly assigned partitions: transaction-events-0
+2026-12-17 20:02:01.093 INFO  [transaction-event-consumer] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition transaction-events-0 to the committed offset FetchPosition{offset=22, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=6}}
+2026-12-17 20:02:27.777 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №1 списано 300
+2026-12-17 20:02:27.778 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №2 зачислено 300
+2026-12-17 20:02:27.778 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=11111111-1111-1111-1111-111111111111
+2026-12-17 20:02:32.114 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Duplicate transaction event skipped. eventId=11111111-1111-1111-1111-111111111111
+2026-12-17 20:03:26.631 ERROR [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Failed to process transaction event. offset=24
+com.minibank.exception.custom_exceptions.TransactionEventSerializationException: Failed to deserialize transaction event
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.deserialize(TransactionEventConsumer.java:115)
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.processRecord(TransactionEventConsumer.java:98)
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.consume(TransactionEventConsumer.java:73)
+	at java.base/java.lang.Thread.run(Thread.java:1575)
+Caused by: com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'THIS': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 5]
+	at com.fasterxml.jackson.core.JsonParser._constructError(JsonParser.java:2584)
+	at com.fasterxml.jackson.core.JsonParser._constructReadException(JsonParser.java:2610)
+	at com.fasterxml.jackson.core.JsonParser._constructReadException(JsonParser.java:2618)
+	at com.fasterxml.jackson.core.base.ParserMinimalBase._reportError(ParserMinimalBase.java:825)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser._reportInvalidToken(ReaderBasedJsonParser.java:3017)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser._handleOddValue(ReaderBasedJsonParser.java:2051)
+	at com.fasterxml.jackson.core.json.ReaderBasedJsonParser.nextToken(ReaderBasedJsonParser.java:780)
+	at com.fasterxml.jackson.databind.ObjectMapper._initForReading(ObjectMapper.java:5018)
+	at com.fasterxml.jackson.databind.ObjectMapper._readMapAndClose(ObjectMapper.java:4921)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3868)
+	at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3836)
+	at com.minibank.kafka.transaction_events.TransactionEventConsumer.deserialize(TransactionEventConsumer.java:113)
+	... 3 common frames omitted
+2026-12-17 20:03:26.698 WARN  [transaction-event-consumer] com.minibank.kafka.dlq.DLQProducer - Invalid message sent to DLQ. sourceTopic=transaction-events, sourcePartition=0, sourceOffset=24, dlqOffset=2
+2026-12-17 20:03:48.856 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №1 списано 200
+2026-12-17 20:03:48.856 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №2 зачислено 200
+2026-12-17 20:03:48.857 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=22222222-2222-2222-2222-222222222222
+2026-12-17 20:03:57.280 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-17 20:03:57.295 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-17 20:03:57.298 WARN  [SpringApplicationShutdownHook] o.s.b.f.s.DisposableBeanAdapter - Invocation of close method failed on bean with name 'kafkaConsumer': java.util.ConcurrentModificationException: KafkaConsumer is not safe for multi-threaded access. currentThread(name: SpringApplicationShutdownHook, id: 36) otherThread(id: 58)
+2026-12-17 20:03:57.299 INFO  [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+2026-12-17 20:03:57.299 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Revoke previously assigned partitions transaction-events-0
+2026-12-17 20:03:57.300 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Member consumer-minibank-notification-group-1-e3fe2bd0-ba4b-4e97-9b0c-7ebb485de070 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer is being closed
+2026-12-17 20:03:57.300 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-17 20:03:57.300 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-17 20:03:57.304 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-12-17 20:03:57.304 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-17 20:03:57.304 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-17 20:03:57.304 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-12-17 20:03:57.305 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+2026-12-17 20:03:57.305 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:03:57.317 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 20:03:57.321 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 20:08:27.940 INFO  [main] com.minibank.MiniBankApplication - Starting MiniBankApplication using Java 23.0.1 with PID 26860 (C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9)\target\classes started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 20:08:27.945 INFO  [main] com.minibank.MiniBankApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-17 20:08:29.259 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 20:08:29.354 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 85 ms. Found 2 JPA repository interfaces.
+2026-12-17 20:08:30.264 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-17 20:08:30.275 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:08:30.278 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 20:08:30.278 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.40]
+2026-12-17 20:08:30.358 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 20:08:30.359 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2338 ms
+2026-12-17 20:08:30.858 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 20:08:31.151 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@62ade015
+2026-12-17 20:08:31.153 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 20:08:31.293 INFO  [main] liquibase.database - Set default schema name to public
+2026-12-17 20:08:32.529 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:08:32.833 INFO  [main] liquibase.ui - Database is up to date, no changesets to execute
+2026-12-17 20:08:32.840 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:08:32.876 INFO  [main] liquibase.util - UPDATE SUMMARY
+2026-12-17 20:08:32.876 INFO  [main] liquibase.util - Run:                          0
+2026-12-17 20:08:32.876 INFO  [main] liquibase.util - Previously run:               9
+2026-12-17 20:08:32.876 INFO  [main] liquibase.util - Filtered out:                 0
+2026-12-17 20:08:32.877 INFO  [main] liquibase.util - -------------------------------
+2026-12-17 20:08:32.877 INFO  [main] liquibase.util - Total change sets:            9
+2026-12-17 20:08:32.881 INFO  [main] liquibase.util - Update summary generated
+2026-12-17 20:08:32.886 INFO  [main] liquibase.command - Command execution complete
+2026-12-17 20:08:34.178 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-17 20:08:34.223 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-12-17 20:08:34.255 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-17 20:08:34.646 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 20:08:34.710 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 19.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17 20:08:35.481 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17 20:08:35.509 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:08:36.062 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17 20:08:37.007 INFO  [main] o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-12-17 20:08:37.057 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:08:37.195 INFO  [main] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-12-17 20:08:37.275 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:08:37.275 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:08:37.275 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797512917273
+2026-12-17 20:08:37.488 INFO  [main] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-minibank-notification-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = minibank-notification-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-17 20:08:37.530 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:08:37.587 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:08:37.587 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:08:37.588 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797512917587
+2026-12-17 20:08:37.601 INFO  [transaction-event-consumer] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Subscribed to topic(s): transaction-events
+2026-12-17 20:08:38.868 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:08:38.953 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-17 20:08:38.970 INFO  [main] com.minibank.MiniBankApplication - Started MiniBankApplication in 11.793 seconds (process running for 12.22)
+2026-12-17 20:08:39.321 INFO  [kafka-producer-network-thread | producer-1] org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:08:39.322 INFO  [transaction-event-consumer] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:08:39.322 INFO  [kafka-producer-network-thread | producer-1] o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-1] ProducerId set to 10 with epoch 0
+2026-12-17 20:08:39.322 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-12-17 20:08:39.324 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:08:39.332 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: need to re-join with the given member-id: consumer-minibank-notification-group-1-b4d4cd3c-5767-4a48-ac05-e79292362447
+2026-12-17 20:08:39.332 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:08:42.351 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Successfully joined group with generation Generation{generationId=20, memberId='consumer-minibank-notification-group-1-b4d4cd3c-5767-4a48-ac05-e79292362447', protocol='range'}
+2026-12-17 20:08:42.358 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Finished assignment for group at generation 20: {consumer-minibank-notification-group-1-b4d4cd3c-5767-4a48-ac05-e79292362447=Assignment(partitions=[transaction-events-0])}
+2026-12-17 20:08:42.365 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Successfully synced group in generation Generation{generationId=20, memberId='consumer-minibank-notification-group-1-b4d4cd3c-5767-4a48-ac05-e79292362447', protocol='range'}
+2026-12-17 20:08:42.366 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Notifying assignor about the new Assignment(partitions=[transaction-events-0])
+2026-12-17 20:08:42.368 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Adding newly assigned partitions: transaction-events-0
+2026-12-17 20:08:42.380 INFO  [transaction-event-consumer] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition transaction-events-0 to the committed offset FetchPosition{offset=26, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=6}}
+2026-12-17 20:08:44.724 INFO  [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 20:08:44.724 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 20:08:44.725 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-17 20:08:45.295 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=4b852207-803c-49c5-8ea7-a7b06656a897, topic=transaction-events, partition=0, offset=26
+2026-12-17 20:08:45.312 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №2 списано 20
+2026-12-17 20:08:45.317 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №1 зачислено 20
+2026-12-17 20:08:45.317 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=4b852207-803c-49c5-8ea7-a7b06656a897
+2026-12-17 20:09:05.880 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=dcaf9da8-f961-4307-add0-46f08e71f837, topic=transaction-events, partition=0, offset=27
+2026-12-17 20:09:05.883 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: Со счёта №1 списано 200
+2026-12-17 20:09:05.883 INFO  [transaction-event-consumer] c.m.s.TransactionNotificationService - Уведомление отправлено: На счёт №2 зачислено 200
+2026-12-17 20:09:05.883 INFO  [transaction-event-consumer] c.m.k.t.TransactionEventConsumer - Transaction event processed. eventId=dcaf9da8-f961-4307-add0-46f08e71f837
+2026-12-17 20:09:10.277 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-17 20:09:10.288 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-17 20:09:10.292 WARN  [SpringApplicationShutdownHook] o.s.b.f.s.DisposableBeanAdapter - Invocation of close method failed on bean with name 'kafkaConsumer': java.util.ConcurrentModificationException: KafkaConsumer is not safe for multi-threaded access. currentThread(name: SpringApplicationShutdownHook, id: 36) otherThread(id: 58)
+2026-12-17 20:09:10.293 INFO  [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+2026-12-17 20:09:10.295 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Revoke previously assigned partitions transaction-events-0
+2026-12-17 20:09:10.296 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Member consumer-minibank-notification-group-1-b4d4cd3c-5767-4a48-ac05-e79292362447 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer is being closed
+2026-12-17 20:09:10.298 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-17 20:09:10.298 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-17 20:09:10.302 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-12-17 20:09:10.302 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-17 20:09:10.302 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-17 20:09:10.302 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-12-17 20:09:10.303 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+2026-12-17 20:09:10.304 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:09:10.307 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 20:09:10.314 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 20:09:27.892 INFO  [main] com.minibank.MiniBankApplication - Starting MiniBankApplication using Java 23.0.1 with PID 21408 (C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9)\target\classes started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 20:09:27.894 INFO  [main] com.minibank.MiniBankApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-17 20:09:29.070 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 20:09:29.175 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 94 ms. Found 2 JPA repository interfaces.
+2026-12-17 20:09:30.130 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-17 20:09:30.150 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:09:30.154 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 20:09:30.154 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.40]
+2026-12-17 20:09:30.214 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-17 20:09:30.215 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2233 ms
+2026-12-17 20:09:30.517 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 20:09:30.845 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@53eba4b8
+2026-12-17 20:09:30.847 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 20:09:31.063 INFO  [main] liquibase.database - Set default schema name to public
+2026-12-17 20:09:32.130 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:09:32.381 INFO  [main] liquibase.ui - Database is up to date, no changesets to execute
+2026-12-17 20:09:32.388 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:09:32.442 INFO  [main] liquibase.util - UPDATE SUMMARY
+2026-12-17 20:09:32.442 INFO  [main] liquibase.util - Run:                          0
+2026-12-17 20:09:32.442 INFO  [main] liquibase.util - Previously run:               9
+2026-12-17 20:09:32.442 INFO  [main] liquibase.util - Filtered out:                 0
+2026-12-17 20:09:32.443 INFO  [main] liquibase.util - -------------------------------
+2026-12-17 20:09:32.443 INFO  [main] liquibase.util - Total change sets:            9
+2026-12-17 20:09:32.448 INFO  [main] liquibase.util - Update summary generated
+2026-12-17 20:09:32.451 INFO  [main] liquibase.command - Command execution complete
+2026-12-17 20:09:33.420 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-17 20:09:33.469 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-12-17 20:09:33.541 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-17 20:09:34.055 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 20:09:34.185 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 19.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17 20:09:35.149 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17 20:09:35.186 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:09:35.689 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17 20:09:36.766 INFO  [main] o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-12-17 20:09:36.798 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:09:36.953 INFO  [main] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-12-17 20:09:37.039 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:09:37.039 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:09:37.039 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797512977037
+2026-12-17 20:09:37.306 INFO  [main] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-minibank-notification-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = minibank-notification-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-17 20:09:37.372 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:09:37.454 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:09:37.454 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:09:37.454 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797512977454
+2026-12-17 20:09:37.485 INFO  [transaction-event-consumer] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Subscribed to topic(s): transaction-events
+2026-12-17 20:09:38.650 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 20:09:38.751 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-17 20:09:38.779 INFO  [main] com.minibank.MiniBankApplication - Started MiniBankApplication in 11.662 seconds (process running for 12.117)
+2026-12-17 20:09:39.240 INFO  [kafka-producer-network-thread | producer-1] org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:09:39.241 INFO  [kafka-producer-network-thread | producer-1] o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-1] ProducerId set to 11 with epoch 0
+2026-12-17 20:09:39.243 INFO  [transaction-event-consumer] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:09:39.245 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-12-17 20:09:39.246 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:09:39.262 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: need to re-join with the given member-id: consumer-minibank-notification-group-1-50b09d28-bc71-4d86-a203-f6b3fe9f6b8e
+2026-12-17 20:09:39.262 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:09:42.269 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Successfully joined group with generation Generation{generationId=22, memberId='consumer-minibank-notification-group-1-50b09d28-bc71-4d86-a203-f6b3fe9f6b8e', protocol='range'}
+2026-12-17 20:09:42.275 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Finished assignment for group at generation 22: {consumer-minibank-notification-group-1-50b09d28-bc71-4d86-a203-f6b3fe9f6b8e=Assignment(partitions=[transaction-events-0])}
+2026-12-17 20:09:42.281 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Successfully synced group in generation Generation{generationId=22, memberId='consumer-minibank-notification-group-1-50b09d28-bc71-4d86-a203-f6b3fe9f6b8e', protocol='range'}
+2026-12-17 20:09:42.281 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Notifying assignor about the new Assignment(partitions=[transaction-events-0])
+2026-12-17 20:09:42.284 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Adding newly assigned partitions: transaction-events-0
+2026-12-17 20:09:42.296 INFO  [transaction-event-consumer] o.a.k.c.c.internals.ConsumerUtils - Setting offset for partition transaction-events-0 to the committed offset FetchPosition{offset=28, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=6}}
+2026-12-17 20:09:42.968 INFO  [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17 20:09:42.969 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-17 20:09:42.971 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-17 20:10:05.115 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-17 20:10:05.129 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-17 20:10:05.133 WARN  [SpringApplicationShutdownHook] o.s.b.f.s.DisposableBeanAdapter - Invocation of close method failed on bean with name 'kafkaConsumer': java.util.ConcurrentModificationException: KafkaConsumer is not safe for multi-threaded access. currentThread(name: SpringApplicationShutdownHook, id: 36) otherThread(id: 58)
+2026-12-17 20:10:05.133 INFO  [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+2026-12-17 20:10:05.135 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Revoke previously assigned partitions transaction-events-0
+2026-12-17 20:10:05.136 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Member consumer-minibank-notification-group-1-50b09d28-bc71-4d86-a203-f6b3fe9f6b8e sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer is being closed
+2026-12-17 20:10:05.136 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-17 20:10:05.136 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-17 20:10:05.139 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-12-17 20:10:05.139 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-17 20:10:05.139 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-17 20:10:05.139 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-12-17 20:10:05.141 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+2026-12-17 20:10:05.141 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:10:05.146 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 20:10:05.151 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 20:59:31.417 INFO  [main] c.m.c.AccountControllerWebMvcTest - Starting AccountControllerWebMvcTest using Java 23.0.1 with PID 20772 (started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 20:59:31.419 INFO  [main] c.m.c.AccountControllerWebMvcTest - The following 1 profile is active: "test"
+2026-12-17 20:59:33.609 INFO  [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-17 20:59:33.609 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-17 20:59:33.611 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-17 20:59:33.660 INFO  [main] c.m.c.AccountControllerWebMvcTest - Started AccountControllerWebMvcTest in 2.745 seconds (process running for 3.9)
+2026-12-17 20:59:34.172 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.minibank.controller.ClientControllerWebMvcTest]: ClientControllerWebMvcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17 20:59:34.188 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.minibank.MiniBankApplication for test class com.minibank.controller.ClientControllerWebMvcTest
+2026-12-17 20:59:34.221 INFO  [main] c.m.c.ClientControllerWebMvcTest - Starting ClientControllerWebMvcTest using Java 23.0.1 with PID 20772 (started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 20:59:34.221 INFO  [main] c.m.c.ClientControllerWebMvcTest - The following 1 profile is active: "test"
+2026-12-17 20:59:34.439 INFO  [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-17 20:59:34.439 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-17 20:59:34.439 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-17 20:59:34.444 INFO  [main] c.m.c.ClientControllerWebMvcTest - Started ClientControllerWebMvcTest in 0.252 seconds (process running for 4.684)
+2026-12-17 20:59:34.609 INFO  [main] o.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-17 20:59:34.614 INFO  [main] o.t.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-17 20:59:34.631 INFO  [main] o.testcontainers.DockerClientFactory - Testcontainers version: 1.21.4
+2026-12-17 20:59:34.832 INFO  [main] o.t.d.DockerClientProviderStrategy - Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-17 20:59:35.127 INFO  [main] o.t.d.DockerClientProviderStrategy - Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+2026-12-17 20:59:35.129 INFO  [main] o.testcontainers.DockerClientFactory - Docker host IP address is localhost
+2026-12-17 20:59:35.147 INFO  [main] o.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.5.2
+  API Version: 1.54
+  Operating System: Docker Desktop
+  Total Memory: 7754 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+2026-12-17 20:59:35.233 INFO  [main] tc.testcontainers/ryuk:0.12.0 - Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-17 20:59:35.746 INFO  [main] tc.testcontainers/ryuk:0.12.0 - Container testcontainers/ryuk:0.12.0 is starting: 0b2e953643ef14dc3c2537b84419ae4aaed00e16fba99f439124099eea0dcfbc
+2026-12-17 20:59:36.355 INFO  [main] tc.testcontainers/ryuk:0.12.0 - Container testcontainers/ryuk:0.12.0 started in PT1.1212762S
+2026-12-17 20:59:36.362 INFO  [main] o.t.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-17 20:59:36.362 INFO  [main] o.testcontainers.DockerClientFactory - Checking the system...
+2026-12-17 20:59:36.364 INFO  [main] o.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2026-12-17 20:59:36.364 INFO  [main] tc.postgres:16-alpine - Creating container for image: postgres:16-alpine
+2026-12-17 20:59:36.461 INFO  [main] tc.postgres:16-alpine - Container postgres:16-alpine is starting: 58aafabe44ba552e31b40d2db4db84d60ce20b92ddab6770140eeb93ad448e16
+2026-12-17 20:59:38.433 INFO  [main] tc.postgres:16-alpine - Container postgres:16-alpine started in PT2.0685087S
+2026-12-17 20:59:38.433 INFO  [main] tc.postgres:16-alpine - Container is started (JDBC URL: jdbc:postgresql://localhost:64534/minibank_test?loggerLevel=OFF)
+2026-12-17 20:59:38.437 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.minibank.controller.TransferControllerIntegrationTest]: TransferControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17 20:59:38.442 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.minibank.MiniBankApplication for test class com.minibank.controller.TransferControllerIntegrationTest
+2026-12-17 20:59:38.466 INFO  [main] c.m.c.TransferControllerIntegrationTest - Starting TransferControllerIntegrationTest using Java 23.0.1 with PID 20772 (started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 20:59:38.466 INFO  [main] c.m.c.TransferControllerIntegrationTest - The following 1 profile is active: "test"
+2026-12-17 20:59:38.901 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 20:59:38.978 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 66 ms. Found 2 JPA repository interfaces.
+2026-12-17 20:59:39.469 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 20:59:39.671 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6527f68a
+2026-12-17 20:59:39.673 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 20:59:39.848 INFO  [main] liquibase.database - Set default schema name to public
+2026-12-17 20:59:40.368 INFO  [main] liquibase.changelog - Creating database history table with name: public.databasechangelog
+2026-12-17 20:59:40.402 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:59:40.475 INFO  [main] liquibase.snapshot - Creating snapshot
+2026-12-17 20:59:40.616 INFO  [main] liquibase.lockservice - Successfully acquired change log lock
+2026-12-17 20:59:40.618 INFO  [main] liquibase.command - Using deploymentId: 7515979417
+2026-12-17 20:59:40.620 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 20:59:40.640 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/001-create-tables.xml::001-create-clients::lina
+2026-12-17 20:59:40.650 INFO  [main] liquibase.changelog - Table clients created
+2026-12-17 20:59:40.651 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/001-create-tables.xml::001-create-clients::lina ran successfully in 10ms
+2026-12-17 20:59:40.659 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/001-create-tables.xml::002-create-accounts::lina
+2026-12-17 20:59:40.666 INFO  [main] liquibase.changelog - Table accounts created
+2026-12-17 20:59:40.668 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/001-create-tables.xml::002-create-accounts::lina ran successfully in 9ms
+2026-12-17 20:59:40.674 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/001-create-tables.xml::003-create-transactions::lina
+2026-12-17 20:59:40.681 INFO  [main] liquibase.changelog - Table transactions created
+2026-12-17 20:59:40.683 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/001-create-tables.xml::003-create-transactions::lina ran successfully in 8ms
+2026-12-17 20:59:40.687 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::004-unique-client-email::lina
+2026-12-17 20:59:40.692 INFO  [main] liquibase.changelog - Unique constraint added to clients(email)
+2026-12-17 20:59:40.693 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::004-unique-client-email::lina ran successfully in 6ms
+2026-12-17 20:59:40.697 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::005-unique-account-number::lina
+2026-12-17 20:59:40.700 INFO  [main] liquibase.changelog - Unique constraint added to accounts(account_number)
+2026-12-17 20:59:40.701 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::005-unique-account-number::lina ran successfully in 4ms
+2026-12-17 20:59:40.704 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::006-fk-accounts-clients::lina
+2026-12-17 20:59:40.709 INFO  [main] liquibase.changelog - Foreign key constraint added to accounts (client_id)
+2026-12-17 20:59:40.711 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::006-fk-accounts-clients::lina ran successfully in 6ms
+2026-12-17 20:59:40.715 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::007-fk-transactions-accounts::lina
+2026-12-17 20:59:40.719 INFO  [main] liquibase.changelog - Foreign key constraint added to transactions (account_id)
+2026-12-17 20:59:40.720 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::007-fk-transactions-accounts::lina ran successfully in 5ms
+2026-12-17 20:59:40.724 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/004-add-indexes.xml::009-index-transactions-account-date::lina
+2026-12-17 20:59:40.728 INFO  [main] liquibase.changelog - Index idx_transactions_account_date created
+2026-12-17 20:59:40.729 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/004-add-indexes.xml::009-index-transactions-account-date::lina ran successfully in 5ms
+2026-12-17 20:59:40.738 INFO  [main] liquibase.util - UPDATE SUMMARY
+2026-12-17 20:59:40.738 INFO  [main] liquibase.util - Run:                          8
+2026-12-17 20:59:40.738 INFO  [main] liquibase.util - Previously run:               0
+2026-12-17 20:59:40.738 INFO  [main] liquibase.util - Filtered out:                 0
+2026-12-17 20:59:40.738 INFO  [main] liquibase.util - -------------------------------
+2026-12-17 20:59:40.738 INFO  [main] liquibase.util - Total change sets:            8
+2026-12-17 20:59:40.739 INFO  [main] liquibase.util - Update summary generated
+2026-12-17 20:59:40.742 INFO  [main] liquibase.command - Update command completed successfully.
+2026-12-17 20:59:40.742 INFO  [main] liquibase.ui - Liquibase: Update has been successful. Rows affected: 8
+2026-12-17 20:59:40.747 INFO  [main] liquibase.lockservice - Successfully released change log lock
+2026-12-17 20:59:40.750 INFO  [main] liquibase.command - Command execution complete
+2026-12-17 20:59:41.903 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-17 20:59:41.987 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-12-17 20:59:42.029 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-17 20:59:42.177 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 20:59:42.281 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17 20:59:43.109 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17 20:59:43.145 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:59:43.451 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17 20:59:44.308 INFO  [main] o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-12-17 20:59:44.356 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:59:44.466 INFO  [main] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-12-17 20:59:44.522 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:59:44.522 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:59:44.522 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797515984520
+2026-12-17 20:59:44.592 INFO  [main] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-minibank-notification-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = minibank-notification-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-17 20:59:44.639 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 20:59:44.739 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 20:59:44.739 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 20:59:44.739 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797515984739
+2026-12-17 20:59:44.748 INFO  [transaction-event-consumer] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Subscribed to topic(s): transaction-events
+2026-12-17 20:59:45.099 INFO  [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-17 20:59:45.099 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-17 20:59:45.099 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-17 20:59:45.108 INFO  [main] c.m.c.TransferControllerIntegrationTest - Started TransferControllerIntegrationTest in 6.663 seconds (process running for 15.348)
+2026-12-17 20:59:45.565 INFO  [kafka-producer-network-thread | producer-1] org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:59:45.565 INFO  [transaction-event-consumer] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 20:59:45.567 INFO  [kafka-producer-network-thread | producer-1] o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-1] ProducerId set to 12 with epoch 0
+2026-12-17 20:59:45.567 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-12-17 20:59:45.568 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:59:45.585 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: need to re-join with the given member-id: consumer-minibank-notification-group-1-8373ee5c-6df0-4ab4-ac8c-1bb5feb097d1
+2026-12-17 20:59:45.586 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 20:59:45.653 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=63f3f57c-f56a-4ad5-aa18-9b5588011980, topic=transaction-events, partition=0, offset=28
+2026-12-17 20:59:46.583 WARN  [SpringApplicationShutdownHook] o.s.b.f.s.DisposableBeanAdapter - Invocation of close method failed on bean with name 'kafkaConsumer': java.util.ConcurrentModificationException: KafkaConsumer is not safe for multi-threaded access. currentThread(name: SpringApplicationShutdownHook, id: 43) otherThread(id: 87)
+2026-12-17 20:59:46.583 INFO  [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+2026-12-17 20:59:46.584 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Member consumer-minibank-notification-group-1-8373ee5c-6df0-4ab4-ac8c-1bb5feb097d1 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer is being closed
+2026-12-17 20:59:46.584 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-17 20:59:46.584 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-17 20:59:46.588 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-12-17 20:59:46.588 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-17 20:59:46.588 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-17 20:59:46.588 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-12-17 20:59:46.589 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+2026-12-17 20:59:46.589 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 20:59:46.592 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 20:59:46.594 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 21:00:18.153 INFO  [main] c.m.c.AccountControllerWebMvcTest - Starting AccountControllerWebMvcTest using Java 23.0.1 with PID 26808 (started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 21:00:18.155 INFO  [main] c.m.c.AccountControllerWebMvcTest - The following 1 profile is active: "test"
+2026-12-17 21:00:19.963 INFO  [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-17 21:00:19.964 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-17 21:00:19.968 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-12-17 21:00:20.024 INFO  [main] c.m.c.AccountControllerWebMvcTest - Started AccountControllerWebMvcTest in 2.299 seconds (process running for 3.257)
+2026-12-17 21:00:24.479 INFO  [main] c.m.c.ClientControllerWebMvcTest - Starting ClientControllerWebMvcTest using Java 23.0.1 with PID 26716 (started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 21:00:24.482 INFO  [main] c.m.c.ClientControllerWebMvcTest - The following 1 profile is active: "test"
+2026-12-17 21:00:26.368 INFO  [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-17 21:00:26.369 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-17 21:00:26.370 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-17 21:00:26.417 INFO  [main] c.m.c.ClientControllerWebMvcTest - Started ClientControllerWebMvcTest in 2.361 seconds (process running for 3.252)
+2026-12-17 21:00:34.391 INFO  [main] c.m.c.TransferControllerIntegrationTest - Starting TransferControllerIntegrationTest using Java 23.0.1 with PID 25020 (started by Lina in C:\Users\Lina\IdeaProjects\Globus\Homework_Minibank (4-9))
+2026-12-17 21:00:34.393 INFO  [main] c.m.c.TransferControllerIntegrationTest - The following 1 profile is active: "test"
+2026-12-17 21:00:34.986 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 21:00:35.069 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 69 ms. Found 2 JPA repository interfaces.
+2026-12-17 21:00:35.566 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 21:00:35.765 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1b4ba615
+2026-12-17 21:00:35.766 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 21:00:35.892 INFO  [main] liquibase.database - Set default schema name to public
+2026-12-17 21:00:36.331 INFO  [main] liquibase.changelog - Creating database history table with name: public.databasechangelog
+2026-12-17 21:00:36.380 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 21:00:36.423 INFO  [main] liquibase.snapshot - Creating snapshot
+2026-12-17 21:00:36.554 INFO  [main] liquibase.lockservice - Successfully acquired change log lock
+2026-12-17 21:00:36.556 INFO  [main] liquibase.command - Using deploymentId: 7516035537
+2026-12-17 21:00:36.561 INFO  [main] liquibase.changelog - Reading from public.databasechangelog
+2026-12-17 21:00:36.586 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/001-create-tables.xml::001-create-clients::lina
+2026-12-17 21:00:36.598 INFO  [main] liquibase.changelog - Table clients created
+2026-12-17 21:00:36.600 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/001-create-tables.xml::001-create-clients::lina ran successfully in 12ms
+2026-12-17 21:00:36.608 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/001-create-tables.xml::002-create-accounts::lina
+2026-12-17 21:00:36.614 INFO  [main] liquibase.changelog - Table accounts created
+2026-12-17 21:00:36.615 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/001-create-tables.xml::002-create-accounts::lina ran successfully in 7ms
+2026-12-17 21:00:36.620 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/001-create-tables.xml::003-create-transactions::lina
+2026-12-17 21:00:36.626 INFO  [main] liquibase.changelog - Table transactions created
+2026-12-17 21:00:36.627 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/001-create-tables.xml::003-create-transactions::lina ran successfully in 6ms
+2026-12-17 21:00:36.631 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::004-unique-client-email::lina
+2026-12-17 21:00:36.637 INFO  [main] liquibase.changelog - Unique constraint added to clients(email)
+2026-12-17 21:00:36.638 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::004-unique-client-email::lina ran successfully in 7ms
+2026-12-17 21:00:36.642 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::005-unique-account-number::lina
+2026-12-17 21:00:36.644 INFO  [main] liquibase.changelog - Unique constraint added to accounts(account_number)
+2026-12-17 21:00:36.645 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::005-unique-account-number::lina ran successfully in 3ms
+2026-12-17 21:00:36.650 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::006-fk-accounts-clients::lina
+2026-12-17 21:00:36.655 INFO  [main] liquibase.changelog - Foreign key constraint added to accounts (client_id)
+2026-12-17 21:00:36.657 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::006-fk-accounts-clients::lina ran successfully in 6ms
+2026-12-17 21:00:36.661 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/002-add-constraints.xml::007-fk-transactions-accounts::lina
+2026-12-17 21:00:36.665 INFO  [main] liquibase.changelog - Foreign key constraint added to transactions (account_id)
+2026-12-17 21:00:36.666 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/002-add-constraints.xml::007-fk-transactions-accounts::lina ran successfully in 5ms
+2026-12-17 21:00:36.670 INFO  [main] liquibase.ui - Running Changeset: db/changelog/changes/004-add-indexes.xml::009-index-transactions-account-date::lina
+2026-12-17 21:00:36.674 INFO  [main] liquibase.changelog - Index idx_transactions_account_date created
+2026-12-17 21:00:36.675 INFO  [main] liquibase.changelog - ChangeSet db/changelog/changes/004-add-indexes.xml::009-index-transactions-account-date::lina ran successfully in 4ms
+2026-12-17 21:00:36.682 INFO  [main] liquibase.util - UPDATE SUMMARY
+2026-12-17 21:00:36.682 INFO  [main] liquibase.util - Run:                          8
+2026-12-17 21:00:36.682 INFO  [main] liquibase.util - Previously run:               0
+2026-12-17 21:00:36.682 INFO  [main] liquibase.util - Filtered out:                 0
+2026-12-17 21:00:36.682 INFO  [main] liquibase.util - -------------------------------
+2026-12-17 21:00:36.682 INFO  [main] liquibase.util - Total change sets:            8
+2026-12-17 21:00:36.683 INFO  [main] liquibase.util - Update summary generated
+2026-12-17 21:00:36.686 INFO  [main] liquibase.command - Update command completed successfully.
+2026-12-17 21:00:36.686 INFO  [main] liquibase.ui - Liquibase: Update has been successful. Rows affected: 8
+2026-12-17 21:00:36.690 INFO  [main] liquibase.lockservice - Successfully released change log lock
+2026-12-17 21:00:36.692 INFO  [main] liquibase.command - Command execution complete
+2026-12-17 21:00:38.320 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-17 21:00:38.385 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-12-17 21:00:38.425 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-17 21:00:38.671 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 21:00:38.734 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17 21:00:39.397 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17 21:00:39.431 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 21:00:39.851 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17 21:00:41.155 INFO  [main] o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-12-17 21:00:41.188 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 21:00:41.275 INFO  [main] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-12-17 21:00:41.320 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 21:00:41.320 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 21:00:41.320 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797516041319
+2026-12-17 21:00:41.484 INFO  [main] o.a.k.c.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-minibank-notification-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = minibank-notification-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-17 21:00:41.500 INFO  [main] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-12-17 21:00:41.544 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+2026-12-17 21:00:41.544 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+2026-12-17 21:00:41.544 INFO  [main] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1797516041544
+2026-12-17 21:00:41.553 INFO  [transaction-event-consumer] o.a.k.c.c.i.ClassicKafkaConsumer - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Subscribed to topic(s): transaction-events
+2026-12-17 21:00:42.073 INFO  [kafka-producer-network-thread | producer-1] org.apache.kafka.clients.Metadata - [Producer clientId=producer-1] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 21:00:42.074 INFO  [kafka-producer-network-thread | producer-1] o.a.k.c.p.i.TransactionManager - [Producer clientId=producer-1] ProducerId set to 13 with epoch 0
+2026-12-17 21:00:42.075 INFO  [transaction-event-consumer] org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Cluster ID: xggF8cXkTg6FVUSB1_xrOw
+2026-12-17 21:00:42.076 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-12-17 21:00:42.078 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 21:00:42.110 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: need to re-join with the given member-id: consumer-minibank-notification-group-1-42928807-3c46-46ed-8722-6deef9504d2e
+2026-12-17 21:00:42.111 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] (Re-)joining group
+2026-12-17 21:00:42.399 INFO  [main] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-17 21:00:42.399 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-17 21:00:42.402 INFO  [main] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-12-17 21:00:42.448 INFO  [main] c.m.c.TransferControllerIntegrationTest - Started TransferControllerIntegrationTest in 8.419 seconds (process running for 12.662)
+2026-12-17 21:00:43.226 INFO  [kafka-producer-network-thread | producer-1] c.m.k.t.TransactionEventProducer - Transaction event sent. eventId=50a16dfe-09d9-49b1-9073-b4ba467380a4, topic=transaction-events, partition=0, offset=29
+2026-12-17 21:00:43.829 WARN  [SpringApplicationShutdownHook] o.s.b.f.s.DisposableBeanAdapter - Invocation of close method failed on bean with name 'kafkaConsumer': java.util.ConcurrentModificationException: KafkaConsumer is not safe for multi-threaded access. currentThread(name: SpringApplicationShutdownHook, id: 72) otherThread(id: 81)
+2026-12-17 21:00:43.829 INFO  [SpringApplicationShutdownHook] o.a.k.clients.producer.KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+2026-12-17 21:00:43.830 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Member consumer-minibank-notification-group-1-42928807-3c46-46ed-8722-6deef9504d2e sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer is being closed
+2026-12-17 21:00:43.833 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-17 21:00:43.833 INFO  [transaction-event-consumer] o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-minibank-notification-group-1, groupId=minibank-notification-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-17 21:00:43.839 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics scheduler closed
+2026-12-17 21:00:43.839 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-17 21:00:43.840 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-17 21:00:43.840 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.metrics.Metrics - Metrics reporters closed
+2026-12-17 21:00:43.841 INFO  [SpringApplicationShutdownHook] o.a.kafka.common.utils.AppInfoParser - App info kafka.producer for producer-1 unregistered
+2026-12-17 21:00:43.842 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 21:00:43.843 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 21:00:43.846 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <property name="LOG_DIR" value="logs"/>
+
+    <!-- Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- General application log -->
+    <appender name="GENERAL_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_DIR}/minibank.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Producer log -->
+    <appender name="PRODUCER_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_DIR}/producer.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Consumer log -->
+    <appender name="CONSUMER_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_DIR}/consumer.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- DLQ log -->
+    <appender name="DLQ_FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_DIR}/dlq.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Producer -->
+    <logger name="com.minibank.kafka.transaction_events.TransactionEventProducer"
+            level="INFO" additivity="true">
+        <appender-ref ref="PRODUCER_FILE"/>
+    </logger>
+
+    <!-- Consumer -->
+    <logger name="com.minibank.kafka.transaction_events.TransactionEventConsumer"
+            level="INFO" additivity="true">
+        <appender-ref ref="CONSUMER_FILE"/>
+    </logger>
+
+    <!-- Notifications are part of Consumer processing -->
+    <logger name="com.minibank.service.TransactionNotificationService"
+            level="INFO" additivity="true">
+        <appender-ref ref="CONSUMER_FILE"/>
+    </logger>
+
+    <!-- Dead Letter Queue -->
+    <logger name="com.minibank.kafka.dlq.DLQProducer"
+            level="INFO" additivity="true">
+        <appender-ref ref="DLQ_FILE"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="GENERAL_FILE"/>
+    </root>
+
+</configuration>

@@ -1,16 +1,23 @@
 package com.minibank.service;
 
-import com.minibank.config.MiniBankProperties;
+import com.minibank.config.minibank_properties.MiniBankProperties;
 import com.minibank.dto.account.response.AccountResponse;
+import com.minibank.dto.kafka.TransactionEvent;
+import com.minibank.dto.kafka.TransactionEventType;
 import com.minibank.exception.custom_exceptions.AccountNotFoundException;
 import com.minibank.exception.custom_exceptions.InsufficientFundsException;
 import com.minibank.exception.custom_exceptions.LargeTransferException;
+import com.minibank.kafka.transaction_events.TransactionEventProducer;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 
@@ -31,6 +38,9 @@ public class TransferServiceUnitTest {
     @Mock
     private MiniBankProperties properties;
 
+    @Mock
+    private TransactionEventProducer eventProducer;
+
     @InjectMocks
     private TransferService transferService;
 
@@ -48,6 +58,13 @@ public class TransferServiceUnitTest {
 
         fromAccount = new AccountResponse(fromAccountId, clientId, "ACC-1", new BigDecimal("6000"));
         toAccount = new AccountResponse(toAccountId, clientId, "ACC-2", new BigDecimal("500"));
+
+        TransactionSynchronizationManager.initSynchronization();
+    }
+
+    @AfterEach
+    void tearDown() {
+        TransactionSynchronizationManager.clearSynchronization();
     }
 
     @Test
@@ -69,7 +86,11 @@ public class TransferServiceUnitTest {
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
-        verifyNoMoreInteractions(accountService, properties);
+
+        triggerAfterCommit();
+        verifyPublishedEvent(amount);
+
+        verifyNoMoreInteractions(accountService, properties, eventProducer);
     }
 
     @Test
@@ -86,6 +107,8 @@ public class TransferServiceUnitTest {
 
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
+
+        verifyNoInteractions(eventProducer);
         verifyNoMoreInteractions(accountService, properties);
     }
 
@@ -103,6 +126,8 @@ public class TransferServiceUnitTest {
 
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
+
+        verifyNoInteractions(eventProducer);
         verifyNoMoreInteractions(accountService, properties);
     }
 
@@ -122,6 +147,8 @@ public class TransferServiceUnitTest {
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
+
+        verifyNoInteractions(eventProducer);
         verifyNoMoreInteractions(accountService, properties);
     }
 
@@ -144,6 +171,29 @@ public class TransferServiceUnitTest {
         verify(accountService).getAccountById(fromAccountId);
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
-        verifyNoMoreInteractions(accountService, properties);
+
+        triggerAfterCommit();
+        verifyPublishedEvent(amount);
+
+        verifyNoMoreInteractions(accountService, properties, eventProducer);
+    }
+
+    private void triggerAfterCommit() {
+        TransactionSynchronizationManager
+                .getSynchronizations()
+                .forEach(TransactionSynchronization::afterCommit);
+    }
+
+    private void verifyPublishedEvent(BigDecimal expectedAmount) {
+        ArgumentCaptor<TransactionEvent> eventCaptor = ArgumentCaptor.forClass(TransactionEvent.class);
+        verify(eventProducer).send(eventCaptor.capture());
+        TransactionEvent event = eventCaptor.getValue();
+
+        assertNotNull(event.eventId());
+        assertEquals(TransactionEventType.TRANSFER, event.type());
+        assertEquals(fromAccountId, event.fromAccountId());
+        assertEquals(toAccountId, event.toAccountId());
+        assertEquals(expectedAmount, event.amount());
+        assertNotNull(event.timestamp());
     }
 }

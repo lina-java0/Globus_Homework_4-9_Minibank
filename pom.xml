@@ -82,11 +82,11 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Docker -->
+        <!-- Kafka -->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-docker-compose</artifactId>
-            <optional>true</optional>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>3.9.1</version>
         </dependency>
 
     </dependencies>

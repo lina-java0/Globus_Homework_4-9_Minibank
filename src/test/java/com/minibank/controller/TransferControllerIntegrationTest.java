@@ -3,6 +3,7 @@ package com.minibank.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.minibank.builder.AccountTestDataBuilder;
 import com.minibank.builder.ClientTestDataBuilder;
+import com.minibank.config.PostgresTestContainerConfig;
 import com.minibank.dto.transfer.TransferRequest;
 import com.minibank.model.Account;
 import com.minibank.model.Client;
@@ -20,6 +21,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.web.servlet.MockMvc;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.math.BigDecimal;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -31,13 +33,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-
 @Testcontainers
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -46,20 +41,7 @@ import org.springframework.test.context.DynamicPropertySource;
         scripts = "/sql/clean-db.sql",
         executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
 )
-public class TransferControllerIntegrationTest {
-
-    @Container
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine")
-                    .withDatabaseName("minibank_test")
-                    .withUsername("test")
-                    .withPassword("test");
-
-    @DynamicPropertySource
-    static void configureProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", postgres::getJdbcUrl);
-        registry.add("spring.datasource.username", postgres::getUsername);
-        registry.add("spring.datasource.password", postgres::getPassword);
-    }
+public class TransferControllerIntegrationTest extends PostgresTestContainerConfig {
 
     @Autowired
     private MockMvc mockMvc;

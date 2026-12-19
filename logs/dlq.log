@@ -1,0 +1,1 @@
+2026-12-17 20:03:26.698 WARN  [transaction-event-consumer] com.minibank.kafka.dlq.DLQProducer - Invalid message sent to DLQ. sourceTopic=transaction-events, sourcePartition=0, sourceOffset=24, dlqOffset=2
