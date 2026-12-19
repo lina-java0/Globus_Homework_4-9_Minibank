@@ -6,11 +6,14 @@ import com.minibank.dto.kafka.TransactionEvent;
 import com.minibank.exception.custom_exceptions.TransactionEventSerializationException;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.clients.producer.RecordMetadata;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.concurrent.Future;
 
 @Component
 public class TransactionEventProducer {
@@ -31,13 +34,13 @@ public class TransactionEventProducer {
         this.topic = topic;
     }
 
-    public void send(TransactionEvent event) {
+    public Future<RecordMetadata> send(TransactionEvent event) {
         String key = event.eventId().toString();
         String value = serialize(event);
 
         ProducerRecord<String, String> record = new ProducerRecord<>(topic, key, value);
 
-        kafkaProducer.send(record, (recordMetadata, ex) -> {
+        return kafkaProducer.send(record, (recordMetadata, ex) -> {
             if (ex != null) {
                 log.error(
                         "Failed to send transaction event. eventId={}",

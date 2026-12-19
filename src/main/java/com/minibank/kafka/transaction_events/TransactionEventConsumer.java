@@ -17,6 +17,7 @@ import org.apache.kafka.common.errors.WakeupException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -26,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 
 @Component
+@DependsOn("kafkaTopicInitializer")
 public class TransactionEventConsumer {
 
     private static final Logger log = LoggerFactory.getLogger(TransactionEventConsumer.class);
@@ -65,6 +67,7 @@ public class TransactionEventConsumer {
         try (kafkaConsumer) {
 
             kafkaConsumer.subscribe(List.of(topic));
+
             while (running) {
                 ConsumerRecords<String, String> records = kafkaConsumer.poll(Duration.ofSeconds(1));
 
@@ -73,7 +76,7 @@ public class TransactionEventConsumer {
                         processRecord(record);
                     } catch (Exception ex) {
                         log.error(
-                                "Failed to process transaction event. offset={}",
+                                "Failed to process transaction event: offset={}",
                                 record.offset(),
                                 ex
                         );

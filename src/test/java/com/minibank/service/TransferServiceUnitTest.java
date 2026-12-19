@@ -8,6 +8,7 @@ import com.minibank.exception.custom_exceptions.AccountNotFoundException;
 import com.minibank.exception.custom_exceptions.InsufficientFundsException;
 import com.minibank.exception.custom_exceptions.LargeTransferException;
 import com.minibank.kafka.transaction_events.TransactionEventProducer;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -15,6 +16,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 
@@ -55,6 +58,13 @@ public class TransferServiceUnitTest {
 
         fromAccount = new AccountResponse(fromAccountId, clientId, "ACC-1", new BigDecimal("6000"));
         toAccount = new AccountResponse(toAccountId, clientId, "ACC-2", new BigDecimal("500"));
+
+        TransactionSynchronizationManager.initSynchronization();
+    }
+
+    @AfterEach
+    void tearDown() {
+        TransactionSynchronizationManager.clearSynchronization();
     }
 
     @Test
@@ -77,6 +87,7 @@ public class TransferServiceUnitTest {
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
 
+        triggerAfterCommit();
         verifyPublishedEvent(amount);
 
         verifyNoMoreInteractions(accountService, properties, eventProducer);
@@ -161,9 +172,16 @@ public class TransferServiceUnitTest {
         verify(accountService).getAccountById(toAccountId);
         verify(properties).getLargeTransferAmountThreshold();
 
+        triggerAfterCommit();
         verifyPublishedEvent(amount);
 
         verifyNoMoreInteractions(accountService, properties, eventProducer);
+    }
+
+    private void triggerAfterCommit() {
+        TransactionSynchronizationManager
+                .getSynchronizations()
+                .forEach(TransactionSynchronization::afterCommit);
     }
 
     private void verifyPublishedEvent(BigDecimal expectedAmount) {

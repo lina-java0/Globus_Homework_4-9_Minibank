@@ -21,7 +21,7 @@ public class KafkaConsumerConfig {
         this.bootstrapServers = bootstrapServers;
     }
 
-    @Bean
+    @Bean(destroyMethod = "")
     public KafkaConsumer<String, String> kafkaConsumer() {
         Map<String, Object> properties = new HashMap<>();
 

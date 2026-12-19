@@ -9,6 +9,8 @@ import com.minibank.exception.custom_exceptions.LargeTransferException;
 import com.minibank.kafka.transaction_events.TransactionEventProducer;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -80,6 +82,13 @@ public class TransferService {
                 LocalDateTime.now()
         );
 
-        eventProducer.send(event);
+        TransactionSynchronizationManager.registerSynchronization(
+                new TransactionSynchronization() {
+                    @Override
+                    public void afterCommit() {
+                        eventProducer.send(event);
+                    }
+                }
+        );
     }
 }
